@@ -794,6 +794,7 @@ dependencies = [
  "serde_json",
  "tokio",
  "windows",
+ "x25519-dalek",
 ]
 
 [[package]]

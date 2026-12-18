@@ -1,6 +1,17 @@
 # VIR-32 — Persistance Windows
 
-**Brouillon Blue Team** · Validation en attente de VIR-29 · [Rapport de tests](../tests/VIR-32_test_report.md)
+**Blue Team** · Analyse hors ligne indépendante de VIR-29 · [Rapport de tests](../tests/VIR-32_test_report.md)
+
+## Analyse locale
+
+Depuis la racine du dépôt, utiliser le projet Rust autonome avec un export XML UTF-8 de 32 Mio maximum (racine `Event` ou `Events`). Les fichiers EVTX binaires ne sont pas pris en charge.
+
+```powershell
+cargo test --manifest-path tools/vir32-audit/Cargo.toml
+cargo run --manifest-path tools/vir32-audit/Cargo.toml -- .\export.xml
+```
+
+Le programme affiche une ligne par événement pris en charge. `INDICE` signale une correspondance sur le nom de tâche (Security 4698), le nom de fichier `OneDriveUpdaterService.exe` (Sysmon 11) ou le chemin de la valeur Run (Sysmon 13). La comparaison ignore la casse ASCII. `SANS_CORRESPONDANCE` concerne uniquement le champ examiné. Les autres sources sont ignorées. Un export sans événement exploitable ou avec un champ cible manquant provoque une erreur.
 
 ## Objectif
 

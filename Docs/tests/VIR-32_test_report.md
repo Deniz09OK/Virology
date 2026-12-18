@@ -1,6 +1,18 @@
 # VIR-32 — Rapport de tests
 
-**Statut initial — Non exécuté** · [Périmètre et indices](../VIR-32_persistence/README.md)
+**Tests unitaires réussis · Tests VM non exécutés** · [Périmètre et indices](../VIR-32_persistence/README.md)
+
+## Analyseur Rust hors ligne — 18 décembre 2026
+
+Windows x64, Rust et Cargo 1.100.1. Trois tests réussis sur XML fictif, aucun échec. Clippy a terminé sans avertissement avec `--all-targets -- -D warnings`.
+
+| Test | Résultat |
+|---|---|
+| three_indicators | Trois indices reconnus dans un export groupé |
+| near_matches | Trois noms ou chemins proches écartés |
+| invalid_or_unsupported | XML incomplet, export vide, fournisseur inconnu seul et champ manquant rejetés |
+
+Ces tests couvrent le traitement des données fictives. La collecte réelle et les observations sur VM restent à vérifier.
 
 ## Contexte
 
